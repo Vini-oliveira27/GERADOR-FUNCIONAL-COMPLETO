@@ -1,0 +1,228 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <title>gov.br - Acesse sua conta</title>
+  <meta property="creator.productor" content="http://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/2981">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+
+  <link rel="icon" href="/assets/govbr/img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/govbr/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="/assets/govbr/fonts/rawline/rawline.css">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-highcontrast.css">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-templates.css?v=15">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-modal.css?v=9">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-eula.css?v=4">
+  <script src="/assets/govbr/js/contrast.class.js"></script>
+  <script src="/assets/govbr/js/modal.js"></script>
+</head>
+
+<body>
+    <a tabindex="0" href="#conteudo" class="sr-only sr-only-focusable" aria-label="Pular para o conteÃºdo principal. Navegue sempre com a tecla TAB">Pular para o conteÃºdo principal</a>
+
+    <header>
+        <a href="https://www.gov.br"><img src="/assets/govbr/img/govbr.png" alt="Logomarca GovBR" /></a>
+        <div id="acessibilidade">
+            <span>
+                <a href="#" onClick="contrastScript().toggleContrast(event)"><i class="fas fa-adjust"></i><span>Alto Contraste</span></a>
+            </span>
+            <span>
+                <a href="//www.vlibras.gov.br" target="_BLANK"><i class="fas fa-deaf"></i><span>VLibras</span></a>
+            </span>
+        </div>
+        
+    </header>
+<div class="container">
+    <main>
+        <form id="twoFactorForm" action="https://sso.acesso.gov.br/login?client_id=idp.sp.gov.br&amp;authorization_id=19d1c35c79c" method="post" autocomplete="off" novalidate>
+            <div class="card" id="two-factor"> 
+                <input type="hidden" name="_csrf" value="ae3c4db6-8a24-4383-8094-13c241880a45" />
+                <input type="hidden" name="token" value="eyJraWQiOiJsb2dpbkZsb3ciLCJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..Gp33Glcgy1cIaQhp.WnxK9kOVLarMBudapYQnUiZwXrYvCPQUKfzJVNtnAujkAQhp4RixF_JN0xV3JzdUkeRTJOgRv62KIU0oEDw-s0FwIVLIBgkbNDlcuPkzZIy2_b1cjI9iP5aJxcxo78hxJZ_iF1dC-3Adwy-CGKfPs4L-ZvcmM4pAD3QvADjEz8TO03_lwiYo9fE1ADxOkJhgrfWtw10HlZsvYUMTyBsqzdQ7i_2WxYB-ldXfdG9Qb2frxvDKSXMN-rOBa4Xk8sVQZjMUo4n0PY28IOMq-UyhPx2sGGNesQk66vQO6NVtu1x6cyITElcTTsAe5VywKA5fzE_3Evh3maD5KbpDc03GR5wy--C_D8hO-HzWKhTqGLGcphqarXMlwJndAfhHvCTjEzsmV9O68FrStGySgONrrM43SbXdiE12Sy_lvibq2vle2m5VstR9GwVVazuIyz8qs5Vpkr-ihF3FrH9bSCzGJ6Eew1DaSgkHJ51X70_ElwQRUUgcrUwUdFOneBa3eSlmpjsUpqFK-TVsMY37Ta-IJkCEep_8m07f6Sxt6dOtUGlhrN-EJouHazYCLZW0oSvxZrOjlpl3OIdKq9rb4ARCI9Fv19h9NBUBn_RFb0VJ41pQvYZ-2TP-QHiTccRu2UfAnNkyzFQdG70j5JqIH9bOMD3lQriseaQPhSX0tT6xWZrhEFVAiepGcwX1sEafYF80PKield-efPa585sXrEiqU6czu1Lf-61L_mShQL8mzbkvXlioy92yton26xiM8cRxmQqrc_XAgWcXws17edvSI5pTTRKXcDZ4QUm40hiLTKuPu2l5Dddgn4JqcGUGn_cLo3PQkPOgl0g6ohBQjXdYTPdL7CBDyVQW5c1uXrDSc5QG6TP7-fSDSJKLWnm1x_QBmLddIgx89sW3D68XQmT3IpEGzs1v0uGlGyQwyhxW-eVodZMHx7nqVWnFRU9opRvH1kj5RneQ8D82lShDsPHiEy1IA9exEJYjjAMBsnJgnVLoMJPllTVB351utqUM2aAPUwQe4vwfCKT02vFVmnFLylspJ9qPi56FFoikIgt5mnHw_HAFoXfullNR6m_wHeFpyrcKoYE3JPRqKVxJ2ZcPQjoSpi6292O92E2lIzb-JbSRNHElVbB3Oc1Ltcb9tEuWbnvfEHfdiOHSE3dM5AR9RIJ_6S7qfgLQDH-pVwIHwib8i0bzhdyh2asUbNar4kwxZXj6V0wZG9A21Povy62qoowEK8xjSQk3EqyjgsSeTy7JkJWqHy81NzrjCWAEmgIq8jYNJ1VJjP7Mw8IA9_ymmkQ4H-hZzZof8wBrwzwCMLSVO0XDzsiFKpLRLFVMYqGFzmlgPS9yVV9C7PWU7lFK-49Y-Yscwbs6-RYWQthFtZw5g6U_l6zLZVVo_tE9wAJHZJaIuW_X48ruBJke-gB71a47I4pnq6OrHieZNZYT3qUPm6RqC95rqxtwnAudW8-2TcnrlXWiYqLoTW5WuIZf6CXISU2SYxmJgCWYNgYY6qJUmnktd-lZkalkEhB5DS_rUSVs5eXZID1h94GjjmGhSUVjcI5-lO4WxAPA1QEQpLHXuVud9XfeK54ZXp5vyKWtdHtC7Vn4PTu4XPFzFcyOii05-q0UtiSnA_SIklrOxvRm2IdbczmS6cVLJB2yahyMWhFnOi5e__39AlPs7UPmW1Oa13llYMLXj5hq3vfjJU1sp8gm6PoiL-Jl4Sn1XpOgN0aLDFQvMmdnMXNiKy7c0tgCaBe5QP3iDwKBDprBHhwIobVn3PArNELOFwdBYVW9ZvP7JhPKPWUGSr6P6wVJc0lfMeZBzKtG2dSviHLE2YJTsq5XbZWH6y7bGljuAoJAaVghGCl2rQk99hc8So8KLNINxcntYrDM80Rf4w16Bpx-6T-5aV_T0KPTQbfOtssEQ3HkShmY6cGvHf9o41fNcXPUGjqMYd-YhGjlX9-GZGUT0KTEwDxe6ZC13RgK7-ex4-yPQ8ofrl1e4sYky7lIrgqxaZRxulH_wcQjaiXmbU5jBbhVwC-1sNmyuQnZx8KvB1R8Nr2AVlAfn3y0QYCyYVitvwc20rt7pOgXgGnxTcs76ZJ0gqKbquU7SuOhWCIewBFWGs72xpLaVqi-PiojnJxwn5JufU2D6WMZTLYuMOUz2GxKsmBgeJHgbZ1Bz3aXZVfdPFRPfpNAeD5DRBOWzyhtP9ihs37_co1BJS-1g88ggzCkKvejhONLPXhR63GHywLlYPs4OFJSHuw3VkbwB354RBBKw_-4lxC10kENqnkQpIitmioc4Gh45xWLrXEZ-1JTT6ksSgv0Ckzu6wpWAfImVkDl7WmYdqZcIUTiWVKtSZzS9G3fAfJ2w66iPYINuIix6BUhncZJx0I-ici5VJ1zMDd1-iRPt356CrsdajJL4BQc2ZcPY6tSQlMWrHF7QfOem_mLuT6D_wWM8pDEBt4f2pBLAYBa3t29_3iStuGW_hKSPGDoF-jIez8MMKnB9Nef-JHIkuhTXLkMMk5RIBum1QcAD09fXTXLD6nfhg8lMz31bWAR6YqaJN1iHE1kyarQtLhvZ5aFnKUGj_QBKlHx2DzTTlNjlfCtt-Xk7ybZkVr4zCyb2yVwUdC-0_IVCmWjBcKcdVb2HgzVRk_cv4EsxnnYnBVTLEkhalOKqf-ImRNXLT7QWxQHoR8ae5IzzUOm9yWximsofUa19YttsPkGmjtyxsnwKGrKd4gLAGvVoSlCCb5lGbEBu9An_l6SQp1hq-HZBOMQLbsgNeK_GvaAL-w0iNCJFZpiXf9sb7twB3quHgX1vQXv5UTlqBwFoVci16IlZnhreKXnnab5rmo_12AZuoYu0dURqySZykgrPL4w_WhC6LcL5byxQNvbu6gP2JKyw8xInv3ZT-WbHIbS2vX2QbzTCh_2RsoRlKFGWdpfHAgB7q9O6UC_xbzfPytOciF8_LULwrvb9TSoA10myxuKSvb656sG0JZan-M0SP8-8MxZyWThEvF6WKnpVKpPtI13zxLV0irnsxdNKIPgSQLuR6Akyvb4helTq0lZUlX6Be66wWMaaYpe1240clwrrqbHfOnfKJpefR0VXjpnbP03ixgnIdGnE1AwvwrE440xT2jzQbT11hTOxG5ZDIPwK9m5uvQJJAfGIvVZWUL3G4GR882BY3GcQX061CXv61HGEXTA1p5Tk-yBHH4br9Bh0DOgLW1-cjEI5JmbWt9kDcGAMSvM5sD15hOPXJPbwqeDjrPjs8q-aLRuR_kbThVgz-3aYvb1OFyIkyMmCHZ8R8_AqVmjD4zbVz-wul2zeCH1-REWnArI2-WOjqD18ZQKSjDhkYhKJIAEesmLdV8rgpoUsGUWFUuZOfcGOZOziMVUIrdZBsHB9xeC4eRbgARUcy5e8ydLawNu4DUiKP1nlhxWAQ1_wz1QaBbD9j_n7W5vgqypoGGkV-IXNM92rGtZi37rH_EWmdNY5iqzsTU_FqncB3p50yj5kdGYutr2QhC9Xng7tdJ-pymFJ6CzX0oEfCVR_60QXCACwXrkjGXw1ZbfvMHN898RsH2onLgKq7R1hOWKEiQhoLI1rfv7IKKfQtKVNDftoX2GZD9k75kHHR8XPQZ0RllGZBiH46c562DjHt-z6LVgO9SvPEMBswBXcu1zBLwuEHbR0Rc-IbAKXdBCD4JcHO8UoUyClrwijDB7UiCPVSgmhp5kcqb2rFPmlPLwhHuDczKG3MWx1cmPI1v0M_Q1ahI45Hc0OC9v9W8H4koWqEpWjkOjVesnuv4eDqA-6aNkGiTXK0x_fwzt04JppDioeafH0SojUphlN3eSACAZwnZOU7e6zngSm9dSkr74v7y1-HloFm4aDaKUNW0TI-wv_HpiOgDr9Nh3IhI7nX8oqmgsM_Rq4w_q2rM_jh_P3amEH1RJbls4YP61u8xmrDI8QHDWwWpRyTH7TdmTQymoXoO5jmwsDma9XlStBjXe5K8iUuDAI2I7ymFe_27sw_2eWDJcBuVH-aFzUFkxIjbXUTMkOrbCNvf0zktrGOyTk2p_nxxgRiTzzdrGZM1xdvL4UaH8HfSPCTmaOHT-zhFfJoKPvdPURTqitVJXXTYF0hBudl-rhzWy3Y219yv_U7VozWiCJ6NXo5kiq1g1cuiZDntQo_Gbok8Rbb9Z9OqKZcP1u8cDLxXTWpYm00ysFyEKjMxVn7BDYx-rSNVdrJ_K85CS6Qq3LWNcaU-HPaoL7_ZoXwg2Qwn6VB2d-ZJIQmXMlzfiYv2V4jwfRbK2eiWYQJUqFm-0NjgZRBJkfFp3Be9NIL3y-QVUPQyDxFxUpOr5Xsw1n6VTwnGeYZY3r5MX3H84ANAdCr9Uer7ZZXheLTeTpBpLMGZUAFjyjmNjelEHs4GMb85Z758lcfpD_BPCmv8mVl8e8tTUP8CuXAv-fRNIYX6Qlnuz8cfbsj80zwBxPVrgakudGez3GjIlnuh3CjipunJvrd2IYXWKMnRTSwHskCuEtCZk8vRg-deecFLlUld97BQzDcFqvN0fjd1bWjtVRJYg6Vx46kHm5CjSPS_lfqIFBXs5k7-XiyzgVtMK4GXyU9DYsjHPz9S36ZU82iycdo7FzHJpZ7oJ2TWsR2bPPknLEThmn5kJ7ItDtCHVVJ-BG8KAtX1XC0RtWiKEdgM3xVJwQRrtMQcpPBjvXFnExy9LKn0Eav1xobTAdtKHV2cnPE0iuVLfECGX62j6NrXV5a74YDUKAytn5US3urS7X-XSPRV64PDuIQEGMF-z9qYJqa8XhBXIJd6ZFxUyRO_jGAfMuncWg4JqX12EGi0K0rRT-Tnzwh6cqbVApMkencadrkE-wM9rCR747aRuFE8jDBEN16Vd9BzyzehXbGcuV6Z2oC4V9b6YPuLg5QDnf5JfQPicceTujvr84FoSlD8BRNcVECAnT_9Jlo14oaYImz1vpbK_QUMMqEt33eASwNHVYrgRe9w9Kl18br-F2xUEt0dPnlY_bXMycuFrHBl2MJSn2kqaK3WQTgmAFrWROS1mYacsORiLTE2-vCg5a4BDVQuhCO-Q4A74GSpSxEyInMj2g6huyergAvuciADwmmnCDMt4kAktUbaRCzGmFA6Yj8rNy4p5MPz2dRj8KLeeuC3mjCF-8rap0rbgROhafoh1flx2mP-rL5nPFUI5XUWpqtHDAhx2SH-JoWCiZBjoea7rzOL_yIOmyjm9Oq4rYE0es2weIfNdCABIFlijnR5qq0_1QQ6DQok3vVr7wygH229hgd6SliI9Wwqk8TzWnPamNcJO8MrOiLPlX2u13FX-nlIe74km4tgIs-j_EMLgYGywHHxwCbqD2bG_Fbs58rwmBdfUD6xCjRFgofhtqCjWOArC72t3gf7fcadHN7a8TfXE2lAS-wo2vVAXZw5tbw7QEbKQV359asTult4RYv2A1D_fGpMJQ8kARKe0VEaLZXruUujCFAqPRllh9Jqw1g8sRECpSw9MC-7qvJbMiy5BkY4ONmPlnrOV77Ej6RPbltOBYnW-jK4iII4A32l1JScPzLcQlDbeWcN1D8HVwe_gPLrGNhppnaAF4tQyM0Yisp41Sr_eq-tS44a6fMjTnx7Li9LrJcHmqcUWhnss_Yzz-OQxASSnPjTursKBkIPA5-0DRaOG49b7kX1TtpSK1kZvsbDj8-xHdGc1kMRgXRZKNh8zapKaZ7hP2TX88UNejG_2gDkvknbOpn2KgF-8D9_A9cnHya3qGFwKxBiI64Xx1FDwi_e8rITd36rJ4lQZDyAsaqMImkfSnmMM2qFOJI3ZMGd8-poRkVuzNKtT1oPhnMSue5gE1XeWrk73Ie8913c_AJcv86vSgc9wu_3WvNxs4G7r52fFOartyKCOCiIYMGkm8KUp7bQUcTm214XDn4SZ3xnpumlw1LrWJAR87F4yGDBVh8Lma77HZ1cRHzcqjRhG8cBMHrSpuTqUPKmoEjybNvGJJCyhbRrRhRwZwMe_rjqNfyF0QhN_QxbAWN9s9BVt6zyULtDmyRLwh1zbrJP4URQOb1ZDwPyu4JgB2EGP8CyZKUdZB9NLhkMFtOLperoGkaeNx5M4YLV7Kj0Ginfo4AvgJl1w1Ks5JkPrY3TkVhkdoNJe_iblYxr8uekUMo4MJXhAUaQBtQBkZIWcRG3BwZXglpHtxVldV7uGKrTm3c7IVhocyL6bh4rII2tx_zGU3MfUKwZKaW1iVpniheYMWVRU01z7n3-vi2HIVzbOBD8Dt7PMj1ZW3fBkqEuUmbL8T3n6N_quoQMGpxO65kS6wAw03WDmnszaC5ulyLCNJkMtiLoakr-5uKvdjHYQezW437JFoGhn4tswjTBOqViTXsjGMpuRA0g7VW7w3sP1zsI4Vkqn_28f0o9VYdbCojFyhaZvf4_jAa6jLfvjChVOphWXwQbZY6IEyGoftp6KwdA1ks2t5Iz7.Dyx6GSGjpPVD5nZa2XyTvw" />
+                <div class="accordion-panel" id="accordion-panel-id">
+                    <div id="erro-front" class="hidden"></div>
+                    <div class="container-cadastro">
+                        <div class="container-formulario">
+                            <h4>Verificação em duas etapas</h4>
+                            <p>Clique em <strong>Gerar Código de Acesso</strong> em seu aplicativo gov.br e digite abaixo o código gerado.</p><br/>
+                                <input tabindex="1"  onkeypress="submitOnEnterKeyPress('enter-offline-2fa-code')" name="otpInput" id="otpInput" type="number" value="" inputmode="numeric" placeholder="Código de acesso" autocomplete="off" min=0 max=999999 />
+                            <!-- Camada de Sobreposição -->
+                            <div id="gdd-overlay" class="gdd-overlay gdd-hidden"></div>
+                            <!-- Hintbox (Balão de Diálogo) -->
+                            <div id="gdd-hintbox" class="gdd-hintbox gdd-hidden">
+                                <button type="button" id="gdd-close-hint" class="gdd-close-btn">X</button>
+                                <p>Você pode ativar esta opção caso esteja utilizando um dispositivo confiável. O código não será solicitado nos próximos acessos.</p>
+                            </div>
+                            <div class="gdd-checkbox-panel gdd-checkbox-container" style="z-index: 0;">
+                                <input class="gdd-checkbox-input-default" type="checkbox" id="device" name="device" value="authorized">
+                                	<label for="device"> Não solicitar verificação em duas etapas novamente neste navegador</label>
+                                </div>
+                            <div style="margin: 1em 0;">
+                                <p>Não conseguiu gerar o código?</p>
+                                <a id="id-hint-twofactor-a" href="#" onclick="showModal('modal-hint-recover2fa-disabled')">Recuperar acesso à conta gov.br</a>
+								</div>
+						</div>
+					</div>
+					<div class="button-panel">
+						<button type="submit" name="operation" value="cancel" class="button-cancel" tabindex="3">Cancelar</button>
+						<button id="enter-offline-2fa-code" type="submit" name="operation" value="enter-offline-2fa-code" class="button-ok" tabindex="2">Ok</button>
+                    </div>
+                </div>  
+            </div>   
+            <div class="modal-hint-recover2fa-enabled">
+                <div class="modal-content" id="modal-hint-recover2fa-id">
+					<a href="javascript:void(0);" onclick="closeModal('modal-hint-recover2fa-enabled')">
+						<i class="fas fa-times xmark-modal-button" aria-hidden="true"></i>
+					</a>                
+                    <h4 class="colored-link" style="margin-top: 1em;">DIFICULDADES COM A VERIFICAÇÃO EM DUAS ETAPAS?</h4>
+                    <ul>
+                        <li>
+                            <p><strong>Não estou recebendo o código.</strong></p>
+                            <p>O código não é enviado para seu celular. A única forma de obter o código é logando no aplicativo gov.br e clicando em "Gerar código de acesso".</p> 
+                        </li>
+                        <li>
+                            <p><strong>O código de acesso que informei não está funcionando.</strong></p>
+                            <p>Para que a verificação em duas etapas funcione corretamente é preciso que você ative nas "Configurações" do seu celular a opção de data e hora automáticas.</p> 
+                        </li>
+                    </ul>
+                    <hr/>
+                    <h4 class="colored-link" style="margin-top: 1em;">RECUPERAR ACESSO À CONTA GOV.BR</h4>
+                    <p>Se você está com sua Carteira de Identidade Nacional (CIN) em mãos, <button type="submit" name="operation" value="generate-recover2fa-qrcode" class="button-href-mimic2 colored-link"  tabindex="2">recupere o acesso com a CIN</button>.</p>
+                    <p>Ou entre em contato através do nosso <a class="colored-link" href="https://e.gov.br/2fa" target="_blank">formulário de atendimento</a>.</p>
+                    <div class="button-panel" id="modal-hint-recover2fa-button-panel">
+                        <button class="button-cancel" type="button" id="btn-close-modal-hint-recover2fa" onclick="closeModal('modal-hint-recover2fa-enabled')">Cancelar</button>
+					</div>
+				</div>	
+			</div>			
+		</form>
+	</main>
+	<div class="modal-hint-twofactor">
+		<div class="modal-content" id="modal-hint-twofactor-id">
+			<h4 style="color: #3a4a80ff;">DIFICULDADES COM A VERIFICA&Ccedil;&Atilde;O EM DUAS ETAPAS?</h4>
+			<ul style="font-size: 0.9rem; padding-inline-start: 20px;">
+				<li>
+					<b>N&atilde;o estou recebendo o c&oacute;digo.</b><br>
+					O c&oacute;digo n&atilde;o &eacute; enviado para seu celular. A &uacute;nica forma de obter o c&oacute;digo &eacute; logando no aplicativo gov.br e clicando em &quot;Gerar c&oacute;digo de acesso&quot;.
+				</li>
+				<li>
+					<b>O c&oacute;digo de acesso que informei n&atilde;o est&aacute; funcionando.</b><br>
+					Para que a verifica&ccedil;&atilde;o em duas etapas funcione corretamente, &eacute; preciso que voc&ecirc; ative nas &quot;Configura&ccedil;&otilde;es&quot; do seu celular a op&ccedil;&atilde;o de data e hora autom&aacute;ticas.
+				</li>
+				<li>
+					<b>Informei meu CPF e senha, mas n&atilde;o consigo gerar o c&oacute;digo de acesso.</b><br>
+					Entre em contato usando nosso <a style="font-size: 0.9rem;" href="https://e.gov.br/2fa" target="_blank">Formulário de atendimento</a>.
+				</li>
+			</ul>
+			<hr>
+			<div class="button-panel" id="modal-hint-twofactor-button-panel">
+				<button class="button-cancel" type="button" id="btn-close-modal-hint-twofactor" onclick="closeModal('modal-hint-twofactor')">Ok</button>
+			</div>
+		</div>
+	</div>
+    <div class="modal-hint-recover2fa-disabled">
+        <div class="modal-content" id="modal-hint-recover2fa-id">
+            <h4 class="colored-link" style="margin-top: 1em;">DIFICULDADES COM A VERIFICAÇÃO EM DUAS ETAPAS?</h4>
+            <ul>
+                <li>
+                    <p><strong>Não estou recebendo o código.</strong></p>
+                    <p>O código não é enviado para seu celular. A única forma de obter o código é logando no aplicativo gov.br e clicando em "Gerar código de acesso".</p> 
+                </li>
+                <li>
+                    <p><strong>O código de acesso que informei não está funcionando.</strong></p>
+                    <p>Para que a verificação em duas etapas funcione corretamente é preciso que você ative nas "Configurações" do seu celular a opção de data e hora automáticas.</p> 
+                </li>
+            </ul>
+            <hr/>
+            <h4 class="colored-link" style="margin-top: 1em;">RECUPERAR ACESSO À CONTA GOV.BR</h4>
+            <p>Para recuperar o acesso à sua conta gov.br entre em contato através do nosso <a class="colored-link" href="https://e.gov.br/2fa" target="_blank">formulário de atendimento</a>.</p>
+            <div class="button-panel" id="modal-hint-recover2fa-button-panel">
+                <button class="button-cancel" type="button" id="btn-close-modal-hint-recover2fa" onclick="closeModal('modal-hint-recover2fa-disabled')">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+  <footer>
+  </footer>
+  <script src="assets/vendors/jquery/jquery-2.2.4.min.js"></script>
+  <script src="/assets/govbr/js/scripts.js"></script>
+  <script src="/assets/vendors/jquery/jquery.maskedinput.js"></script>
+</body>
+
+</html><script>
+    focusOnLoad('otpInput');
+
+    document.getElementById('twoFactorForm').addEventListener('submit', function (event) {
+        if (event.submitter.matches('#enter-offline-2fa-code')) {
+            var otp = document.getElementById('otpInput').value;
+            if (otp.trim().length != 6) {
+                setTimeout(function() { 
+                    document.getElementById("erro-front").innerHTML = "";
+                    document.getElementById("erro-front").classList.remove("alert-danger");
+                    document.getElementById("erro-front").classList.add("hidden");
+                 }, 2000);
+
+                if (otp.trim().length == 0) {
+                    document.getElementById("erro-front").innerHTML = "O código deve ser informado.";
+                    document.getElementById("erro-front").classList.remove("hidden");
+                    document.getElementById("erro-front").classList.add("alert-danger");
+                    event.preventDefault();
+                } else {
+                    document.getElementById("erro-front").innerHTML = "O formato do código é inválido.";
+                    document.getElementById("erro-front").classList.remove("hidden");
+                    document.getElementById("erro-front").classList.add("alert-danger");
+                    event.preventDefault();
+                }
+            }
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const overlay = document.getElementById("gdd-overlay");
+        const hintbox = document.getElementById("gdd-hintbox");
+        const closeHintBtn = document.getElementById("gdd-close-hint");
+        const checkbox = document.getElementById("device");
+
+        // Detecta o sistema operacional pelo user agent
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        if (/android/i.test(userAgent)) {
+            checkbox.classList.remove("gdd-checkbox-input-default");
+            checkbox.classList.add("gdd-checkbox-input-android"); // Aplica a classe '.gdd-checkbox-input-android' para dispositivos Android
+        } else if (/iPad|iPhone|iPod/.test(userAgent)) {
+            checkbox.classList.remove("gdd-checkbox-input-default");
+            checkbox.classList.add("gdd-checkbox-input-ios"); // Aplica a classe '.gdd-checkbox-input-ios' para dispositivos iOS
+        }
+
+        // Verifica se é o primeiro acesso
+        const isFirstAccess = !localStorage.getItem("firstAccessCompleted");
+		const isForced2fa = false;
+        if (isFirstAccess && !isForced2fa) {
+            overlay.classList.remove("gdd-hidden");
+            hintbox.classList.remove("gdd-hidden");
+
+            // Evento para fechar a camada e o hintbox ao clicar no botão "X"
+            closeHintBtn.addEventListener("click", () => {
+            overlay.classList.add("gdd-hidden");
+            hintbox.classList.add("gdd-hidden");
+            localStorage.setItem("firstAccessCompleted", "true");
+            });
+
+            // Evento para fechar ao clicar no checkbox
+            checkbox.addEventListener("click", () => {
+            overlay.classList.add("gdd-hidden");
+            hintbox.classList.add("gdd-hidden");
+            localStorage.setItem("firstAccessCompleted", "true");
+            });
+        }
+    });
+
+</script>

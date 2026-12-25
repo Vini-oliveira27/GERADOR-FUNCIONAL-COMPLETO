@@ -1,0 +1,1 @@
+(()=>{"use strict";!function(){async function t(t){window.postMessage({type:"CLIPBOARD_BLOCKED",source:t,timestamp:Date.now()},window.location.origin)}navigator.clipboard.writeText=async function(n){return t("writeText")},navigator.clipboard.write=async function(n){return t("write")}}()})();

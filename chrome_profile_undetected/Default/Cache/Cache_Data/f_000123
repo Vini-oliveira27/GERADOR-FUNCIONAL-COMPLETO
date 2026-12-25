@@ -1,0 +1,698 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <title>gov.br - Acesse sua conta</title>
+  <meta property="creator.productor" content="http://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/2981">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+
+  <link rel="icon" href="/assets/govbr/img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/govbr/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="/assets/govbr/fonts/rawline/rawline.css">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-highcontrast.css">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-templates.css?v=15">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-modal.css?v=9">
+  <link rel="stylesheet" href="/assets/govbr/css/govbr-eula.css?v=4">
+  <script src="/assets/govbr/js/contrast.class.js"></script>
+  <script src="/assets/govbr/js/modal.js"></script>
+</head>
+
+<body>
+    <a tabindex="0" href="#conteudo" class="sr-only sr-only-focusable" aria-label="Pular para o conteÃºdo principal. Navegue sempre com a tecla TAB">Pular para o conteÃºdo principal</a>
+
+    <header>
+        <a href="https://www.gov.br"><img src="/assets/govbr/img/govbr.png" alt="Logomarca GovBR" /></a>
+        <div id="acessibilidade">
+            <span>
+                <a href="#" onClick="contrastScript().toggleContrast(event)"><i class="fas fa-adjust"></i><span>Alto Contraste</span></a>
+            </span>
+            <span>
+                <a href="//www.vlibras.gov.br" target="_BLANK"><i class="fas fa-deaf"></i><span>VLibras</span></a>
+            </span>
+        </div>
+        
+    </header>
+<style>
+  .hidden-error {
+      display: none;
+  }
+  .br-message.error {
+    margin-bottom: 1em;
+    background: #fde0db;
+    border: 1px solid #f86;
+    max-width: 1440px !important;
+    width: 100%;
+  }
+  .br-message p {
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+  .br-message .icon {
+    margin: 1.3em 0 0 0;
+  }
+  .br-message.error .icon i {
+    color: #e52207
+  }
+  
+  .login-offline-two-factor {
+    margin: 3em 8em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: stretch;
+  }
+  
+  .login-offline-two-factor .mfa-recovery-section {
+    display: flex; 
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  .login-offline-two-factor .mfa-recovery-link-loading {
+     text-decoration: none;
+     display: none;
+     position: relative;
+     top: 0.1em;
+     width: fit-content;
+     height: fit-content;
+  }
+  .login-offline-two-factor .mfa-recovery-loading-active {
+     display: block;
+     font-weight: bold;
+     opacity: 0.6 !important;
+     cursor: not-allowed !important;
+     animation: spin 1.3s infinite linear;
+  }
+  
+  .login-offline-two-factor .main-container {
+    display: flex;
+    align-items: flex-start; 
+    gap: 1rem;
+    max-width: 1440px !important;
+  }
+  
+  .login-offline-two-factor .main-container main {
+    display: flex; 
+    flex-direction: column;
+    
+  }
+  .login-offline-two-factor .main-container section {
+    margin-bottom: 1.5em;
+  }
+  .login-offline-two-factor .main-container main > h1 {
+    font-size: 2em;
+    letter-spacing: 0.02em;
+    color: #1351b4;
+    margin-bottom: 1.5em;
+    max-width: 530px;
+  }
+  
+  .login-offline-two-factor .disclaimer {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
+  
+  .login-offline-two-factor .disclaimer > input {
+    min-width: 200px;
+    max-width: 300px;
+    border: 1px solid #000 !important;
+    border-radius: 8px !important;
+    padding: 1em !important;
+    box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.05), 0px 2px 4px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .login-offline-two-factor .disclaimer p{
+    font-size: 1rem;
+  }
+  .login-offline-two-factor .disclaimer a {
+  	color: #1351b4; 
+  	font-size: 1rem; 
+  	font-weight: 600;
+  	text-decoration: underline;
+  }
+  
+  .login-offline-two-factor .disclaimer .button-link {
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1351b4;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-align: left;
+  }
+  
+  .login-offline-two-factor .disclaimer .remember-device {
+    display: flex;
+    align-items: center;
+    margin-top: 2.5em;
+  }
+  
+  .login-offline-two-factor .disclaimer .remember-device label{
+    width: fit-content;
+    cursor: pointer;
+  }
+  
+  .login-offline-two-factor .disclaimer .remember-device .gdd-checkbox-input-default {
+  	height: 1.5em;
+	width: 1.5em;
+	margin: 3px 15px 3px 4px !important;
+	cursor: pointer;
+  }
+  
+  .login-offline-two-factor .actions {
+    margin: 0.5em 0 6.5em 0 !important;
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions {
+    padding: 1em;
+    max-width: 700px;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions h1 {
+    font-weight: 600;
+    font-size: 1.2em;
+    color: rgba(19, 81, 180, 1);
+    letter-spacing: 0.02em;
+    margin: 0 !important;
+  }
+  .login-offline-two-factor .main-container main .instructions hr {
+    margin: 0.5em 0;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions li {
+    margin-top: 1em;
+    font-weight: bold;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions .ready {
+    margin-top: 1em;
+    font-weight: bold;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions .instructions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions .content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+    position: relative;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions .collapsible {
+	cursor: pointer;
+	width: 100%;
+	outline: none;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions .instructions-warning {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 1rem;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions .instructions-warning > p {
+    padding: 1rem;
+    background-color: rgba(255, 245, 194, 1)
+	  
+  }
+  
+  .login-offline-two-factor .main-container main .generate-code-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    font-weight: bold;
+  }
+  .login-offline-two-factor .main-container main .generate-code-mobile > div{
+    text-align: center;
+    font-weight: 400;
+    margin: 0 1rem;
+  }
+  .login-offline-two-factor .main-container main .generate-code-mobile > p{
+    text-align: center;
+    margin: 0 1rem;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions h1,
+  .login-offline-two-factor .main-container main .instructions ol {
+    list-style-position: inside;
+    padding-left: 0;
+    margin: 0;
+  }
+  
+  .login-offline-two-factor .main-container main .instructions ol li::marker {
+    font-weight: 700;
+  }
+  .login-offline-two-factor .main-container aside {
+    flex: initial;
+    text-align: center;
+    padding: 2em;
+  }
+  .login-offline-two-factor .main-container aside .qrcode-instructions-desktop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .login-offline-two-factor .main-container aside .qrcode-instructions-mobile {
+    display: none;
+  }
+  .login-offline-two-factor .main-container aside section > p {
+    margin-bottom: 1em;
+  }
+  
+  .login-offline-two-factor .actions .button-ok:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    color: transparent !important;
+    position: relative;
+  }
+  .login-offline-two-factor .actions .button-ok:disabled::after {
+    animation: spin 1.3s infinite linear;
+    border: 2px solid white;
+    border-radius: 50%;
+    border-right-color: transparent;
+    content: "";
+    display: block;
+    height: 1.2em;
+    left: calc(50% - 0.6em);
+    position: absolute;
+    top: calc(50% - 0.6em);
+    width: 1.2em;
+  }
+  
+  .login-offline-two-factor .actions .button-ok,
+  .login-offline-two-factor .actions .button-cancel {
+    min-width: 220px;
+  }
+  
+  
+  /* modal */
+  
+  .modal-content {
+    min-width: 40em;
+    font-size: 1em;
+  }
+  .modal-content p{
+    font-size: 1em;
+  }
+  .modal-hint-recover2fa h1{
+    font-size: 1.4em;
+    color: #1351b4;
+    letter-spacing: 0.02em;
+  }
+  
+  .modal-hint-recover2fa h2{
+    font-size: 1.1em;
+    margin-top: 1em;
+  }
+  
+  .modal-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2em 0;
+  }
+  .modal-content button{
+    min-width: 220px;
+  }
+  
+  /* resolutions */  
+  
+  @media (min-width: 2560px) {
+    .login-offline-two-factor {
+      margin: 3em 15em;
+    }
+  }
+  
+  @media (max-width: 1400px) {
+    img {
+     max-height: 600px;
+    }
+  }
+  
+  @media (max-width: 1200px) {
+    .login-offline-two-factor {
+      margin: 2rem 3rem;
+    }
+    img {
+     max-height: 480px;
+    }
+  }
+  
+  @media (max-width: 975px) {
+    .login-offline-two-factor {
+      margin: 1rem 2rem;
+      min-width: 800px;
+    }
+    .login-offline-two-factor .main-container {
+      min-width: 400px;
+    }
+    .login-offline-two-factor .main-container main {
+      min-width: 400px;
+    }
+    img {
+     max-width: 310px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .br-message.error {
+      margin: 1rem 0 1rem 0;
+    }
+    
+    .login-offline-two-factor {
+      margin: 1rem 2rem;
+      min-width: 300px;
+    }
+    .login-offline-two-factor .main-container {
+      min-width: 300px;
+    }
+    .login-offline-two-factor .mfa-recovery-section {
+      flex-direction: column;
+	  gap: 0.25rem;
+	}
+    .login-offline-two-factor .main-container main {
+      min-width: auto;
+    }
+    .login-offline-two-factor .main-container main > h1 {
+      font-size: 1.4rem;
+    }
+    .login-offline-two-factor .disclaimer > input {
+      width: 100%;
+      max-width: none;
+      margin: 0.5em 0;
+    }
+    
+    .login-offline-two-factor .main-container main .instructions {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .login-offline-two-factor .disclaimer .remember-device {
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .login-offline-two-factor .main-container {
+      flex-direction: column;
+    }
+    .login-offline-two-factor .actions  {
+      flex-direction: column-reverse;
+      align-items: center;
+      width: 100%;
+      gap: 1.25rem;
+      margin: 0 0 2rem 0 !important;
+    }
+    .login-offline-two-factor .actions button {
+      width: 100%;
+    }
+    
+    img {
+      max-width: 100%;
+    }
+    
+    
+    
+    
+    /* @media modal */
+    .modal-actions {
+      flex-direction: column-reverse;
+    }
+    .modal-content {
+      min-width: 0;
+      width: 90%;
+      font-size: 1rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-content p{
+      font-size: 1rem;
+    }
+    .modal-content button{
+      width: 100%;
+    }
+  }
+  
+</style>
+
+<form id="twoFactorForm" action="https://sso.acesso.gov.br/login?client_id=idp.sp.gov.br&amp;authorization_id=1a21aa0e1a0" method="post" autocomplete="off" novalidate>
+  <input type="hidden" name="_csrf" value="5bc7ca76-efac-4b3d-9ced-05c3dda9e3f3" />
+  <input type="hidden" id="token" name="token" value="eyJraWQiOiJsb2dpbkZsb3ciLCJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..IVzUAmAPjb-OaWAS.QkGJWXE3CMx3Toc-UBPXbFaEx4C_0DEymuu8YuiSMROVd89Js1x8FYckZ_qorkmTcizRniAVf--rPL0bI9r_-B3NN_fNaOAjTuArhnaGonV9h1Lfh5kIBfWnQcj5pPvEEVypv-71t2x-UTyBu96b0IlFFg58D8y2q6WZeensaF9bVqPhD5KLOPSHFE1oe0ULo1NDQW-DU9dmheC3ghfuJ-Ia_HmWFIQsYYHJUqnArqGASeE-VdRBpZ2X5f6VGzFwkQgEhIKHXTFtgg8YdFiSM-JMhT0dM9iE5hR90kBAXQPX3ZLtFtQCvO9TpB59_RD8bU4ClLSboIZtP60agb9xRzIxP_CX2oQavnxbhHWDk2SUAFybc8kZPQ_oRrT-jW98cCPU2dqxrIhBTvBgfH2WPThTXQWkdth8gUeAT1QLJI93IiI6maaSd7D8Vj6eteTpCEgq9uMu11Hy-3eUrirgTnoeAr8R9THyJKHdY_TN2q7niKCMzOm2PDtcRlU90htjrYJAl8e_SIymRNfMYlwc0TWWcr3XoGRu43mx3CsTVfPZcNrGUfGU1JVkzzGBkXbSW4VMa-paHjoYuqV3F9zqSrHhs7loqHcUi1Ymix9HwefPUfRHP3zgerUvW3Awef95QtrVvzEqkOpgPxjNRqt9LvHkILadyfg-S-cduJ_CUovNEHksiCfjvyn7n4k1We9Py7lVd3xQtQJkl8H6fU9ksKyavu9WMqTEt3pp0KkACHeu_4L8YKb_Vn40kxYy49me5b_QCaiKgVn21wtPCvsFAnxrPgB6yd07Jxfe62FX3QUAR0KrUwRWAxvTgQg4F-XLXINg5zvbYbjHG8mxvf-oigZmEtyq7L_LEFzlRen3HwxeaW36NE8dH_Z0rykJtI7Of8jAdcKqLn8kOtZxMrl_R6WCwocb9PqDC0YaYzvIskzrlDm4AHSe8W2CWiDe3nL5HBN5b46GS5yo2ejVt0LR6VQObQunjXy1G_HIrHqeoJ72SeRZln4o5t0NXHjtmfkjHQbSDNuU5bcXABPHMJxfInUZ-ggcrAb1Z-BaZ-PoL5oWZnCJ7a35dIw9cmxXebrjTYxmtP-tLlDMgjvf1iVHpF3udou4O3lhNWKa5pk4WU_Ic6tgnW6HM07erTxC1okrLFpEiJ72thJXJpNKQQuxTHDDqFbGJsuihK6U_1BJW-TZruy6gWO2jnqqTgzRuuRKtXYti0ayyAU-ziuPrYdVi_29YH454pb9c3Iv-7sVXcvulENd5Gr_61nz_GzVTFfUB2xiumuwVWHDjUPdPkcTLVzrKskjal8kmMnW2O2E2Hzw4J9IY9QTHv-12cbacTAl0Rck60FTGWoXxsA6Eg9KYghM5rboIG1gmRA5UeaKiDyQmNPdZ8HqgLrYwQ5RrC3gr5cYcgYImSN1AeVxxj9aNIjle1OKbWdyhZHyhtC-g6QM4r3qmYR4hUWDU7UOrf3DaqqNnf6n7aJ0os0scKhXWTPFIxLKeKTCv7HEtl6n6mMyq0O7nCmvGxaukpfIdkVMln1Xlm0ChLFGCSmBmQcRpcNuh-P0y64QIWzhosea3Xbo4itk8CLW1w950Px4GB2t8PyUtywU8T6n0HgXWPC-2Vi29uxrQfivRzIMaxnXb1Ew5DuPRSDqfezU6FA3fHjICnDT9VnXzDrqgpFW8MhV06RkAaAsxHPwDHGY8bIvJkaKhsx_eWjMtUQUpXGxhGpR1kC2GM5-QudS8Mx0UX5yPFHYKAuAD3Y-Aav1vpJzFZX99wCTXyb7DrYyoRGg2ntKZ1uAXkxAl1pcTfV1-3W0r8DfK2Vkwp844DbDDDbbOazUgnsgGM_5ob-qU8FjhjswhgC7NLn-1uXreMMMPPZval-Jjk84TwB8k0346lgplyKfpdVvFLGYgXOYeGSbfNO7RZChcan99o2RtS1bjUXBSMnOAP784tRiE3H8BeiaRnyjuZ6wnHiPiKL-01cW0E8-15LolcVZaH2BYqKJ-DS0Qiizu7QInhYhy-mABY7pgQEWt_TyfNmdY-P7RHUoAe_686fIsa63cBlUMHrcXI8CZSjs8n65ye1BeHaGWm16iCjBEwkYSX9HO4uYHKtNbkROrOUIv_JbP4TDEfrnrfPaAYbHA99jh5PXq0Ece9wpOBASUV2CVX5gar_ByyLlRm8UoNHpqWyxhWefw3bqtfuwSMsv2uvhzqEY67zjcGhReVEOW6ixJ31f2SeTYfCSDunYFb3FJZ6Q8IzFx6SCqhcBkGtp4i3mLJgv_uzQUii2fGZ4NZ4CSJTIhz4ZkkMBwkxaPHF5yJJXTeHGqf6W90tWh5Hbb3v59MgsgVOvNW9FCFeW5kKz5ciC5wxJQsKFnq0Ooo3wftbrtgzAnSx-VRSSCBvB00kQz44vQa6SPMsdOJiMGaLVe0-vBH_7o5Ig9ee9Q7BOml5cqR24lTDmxqsduhU38Zdr8P2t3ynazyELFHCuN07O860JQuZ39p3XpM8xGmVLn0QPYdPSLxRfjafGcxb6P2GzoEmmNykTRqbBxpIk2SLYyfFIbJfNjmKFFKv0n5ti5wl6_1x5So9TEB-nH6X0NTB2Tu66Dx5MGAlTmNmoip8eA8MN7k3lUsq1FqF__FESfY4R8AyBvbaK5QJwkaq6vWgwhD8Fh4qcOF_3adll03ONONMHY_ajt6adHmUlLJ-bs2no_LkOgLdunmCV5HLISA1RTlMa8VZ7ShlAOl_apDpaj6aJ9XJ6xsk5tIQZydQYhXbrJsVdwm0U60HOaycwXIC-3aUmTdqPdSuwhaGuecD9EBBGC458H38rawE0Vbk-ePtItE9zyhaAgKWi1BJY_lbqvtzFbECip01p3thaEZAs7SderNBZzaroBmRHudGeN6RrJjROmkm8oORNVQEFdUlQJOv8zGLZd-pC-85Q6Gt9dzVISE-n1ckt7T2Zyb82e34ooGrqhpY_nwg3Ix5E3f3SF1Eh258SsjLFVIObfYPsJez4YqNRZacp6bShKH_q2spTdjrF9puCncUyWykVzmxYFIz-Eor55Iw-MNqtigvpbYDrVNb1JbXyjuBUE-KGXFQYyaTczQNw49_tDLhlW1s9ihkIuhUw9vFPQPBR5hcVnWAHLZcpLkDdzR3orcHJV8p4KLDiMtVtjfVqy8knfwQd46d7uLQLG2GYCNGj6c02ijcvV5OYPTozchM4DMRQQChcqijskj-XYFP_YoTCuL9lC2oWaf-CmlKKb1UcM2u1DQlQCmL5JSCVFWb5g4PoheX-N7alVdPwBF5FQ6NPumAUFh_ZTGzOs4zFoujDmMWA5JSbjW3OwZHMSFxZLBlnWulaZwWriAGG8AzfCWVDEs1XE9V7yjAn2Vf19fUry_5cDT1F0ktltdfZx-oLd-IlMLom-bpaHyCQV8Z4yMBtfjeNBxgQzIdErNruc0Gyytvg7ua7uJ9k-QNDis_eKXFGQ1vFsHIhwHrtdGfxe330fcljK8QLLH5kEFrUoOgYqDLr4R6B71_hYQtUobiLW_-x-GcKzYPT7E-U5zlBehiNDRSwRPKKztPibeXtaKqYbCVAe01HlJxC3M_oFKOImUUf_5mZd-jSwCzPUx5gyxfNAqdrmnI8A6ltibABJsuHQJFNfOU0fh95ASrfbpeK1CBmZwGiCO4tLtkhXGbEXXB04dUQxFRyJ0w_kvaQp1V3FtSZdnZAnle-xi_FbbxPtsoMN9HRdLp9I7Ol-usfKD0ZK-TLS3SA2LnWGScH8B-52jde75eNMl4eq8D8HF_ZLcvw6qyMgrx17lDey5Pxy56OLY7xMWLa-Nv9QTr8jMSu44w2iTo1CHX5y2ygT2PT00OEZZvRaDBhWKHiFNGUyxAzrLdwsaoi8s1nWM4l_3LUitjx1v3mKpAzMYg6z4wO2tBpEeTX7T7Tokta7o1ECDI2WM_fHew9sG0t7z4dP-dKrFMl8TnqErNgVH4XaYkq_9fmqFnneu8e9oHhrL_9FQ7B2wUEjpRP37uVbISPVNZvrA7S4jc1YoK0kwE5EqI-Aqa2-FJX-Pvsg-kbq3uWLvZnlTmZqdxrKYRGP_-i4F0W0fEcyIjxu_uiMd-oBOBaCAlBq1BEaDhGIQaKpNsTDT7ioIk1Chb4JKEUUyvdNBanH05dtl5qpVA7IbgsbRzWmT1_FB0wK04qByhgcutLdp9mcBPthLf50HulesZpDSx9atJgXe8bvPmIJdyEgwl1pyfIPbwEpNUjSNeJ95l0RnWAj2bfcIoKmdgbdQe-Zkq-XFB6OloMy29D2kO1MLf42eOGMLmz21Y29Olx5VklAmrJks8uMVT81GhpKR6YDlfmLqbTIv6uYjPKEoDhQGBwU800Duh524AjqNSSdHoYv4YBk251M8odVnCiuO9D_BDvRdMP4Ou_mLLWRNzws7iB7zDdxb9paGMRztJzmTgXIXXKziJ5NVGG0XUM04GdETZu32o1CtVKxujPhF_2uLNQEFxJvzEK2aFtDsPrcNR0XrvKlorCjKMPlnWe2C5u00EOmAOAXoZQCVMAoxE61EFqQcxttj8DnrfMJjil4AF5xOGhppD9nuuhyU_EWPvw523p1C8hc4UwFehM_F12wTq24sFqvL3-nMlfMCsEJmpeXemaDaSwPEiBOFWijoF_ryWKr1-Fq1GSuK17pe4zkYzf7Zih0OZWCbwxQFR8lvcl7qX7kuj0QdqMa3I16n3TxzfOPxiOGTtA_Vqkzhtf4-qE5dfOf-xX8ySuiCCiZVKFzYSkqlpM9y8p-hASOjW4AZ2VsSfnc23cdnzzeqBhUrcZWx_Ruo388UqeRIZKjM7-6KYUcJzr6UuWvhS-5DXCAJuqj7t46O6cZornltsq272P_rHLWeGlAHoYQtI1fmIS5MFVuSLuim4EY-x1R2LoE-tRLEbgVZ_eKJw_dbKiw5yAxV55E9CLott22W9orN4ssQgFRt7UKRXCFXOk6NRLJvuX3fXudNOgO8c3wIPeT5bY6feAFayHEeFFXJ0b67YJce1dRhYAtBbpSbyrD-Z-jOcKGMlTAAlhWtR3I6czxf2w1ji4I3MLGf7C_9LJkycMlf1n_FMFp8A1P5o8DQrGOzc-np5XPhrLm9BEcwmeW9x48AS7phY0zg7JB9CBLwK_bEcnZqI94if-H46Spuc59CKtFG03riKS5qAqMaCVx1--jUICHF9n8Qv6PmiaqEsGb0_2lvB6nV535Ot-JLr-jfdeY1zivmh8J-CcRko1k3z2KmJkOoYHoY3jok2ldfMu3hHIiUJoRZemmtgIhedx31cOsLwYITIuf1n2_DOVDMhCQIANcY4JCfkuwXi-4QRlvj5xdctTPj33rRlzkDFfUOdddIo4Yt2DgNYL0sPaF4Vzk2kD4tK1RPZ-Mnc6laUdqlgfkB2ceJX8zH9Dho-ijQeDgOh-xSQJJQEViAMvIpwyuv4DegCcA7f3h8m89XDCDFuOW2z2j9gdAvEFzk7QB62XlcaQ5u8hFieV_Wd4QTBPQ0YwRu3qDRwGWe_weOd34aQZYEVsIE8j8maWnZEw7KRk6Y2z8WPz8ODdbHa0O9aaU9xjW2wCOjocIlUUzWWtMy_ZEt01UvU9puoymDWO1DaOwkd7o65QOOWh47_s8Q9JyL8toaXcW3z1jIttTzer0jMwx81vtNsQSQYr4rhbfRcmvt7UuET9EOhAFAINY_Oc-rolbJc7B-hYoy9zvG91ku1kHSg3lIMv1GpYN-ANLrJx3PgNMNRfiKOLc_Awz4eezcOheVbR35Uo9fAQFY8BAtHAENN8K-2mJwXh1Pf_wHWKOQ6wiLPYPyp8B185DOKKhNYfU9mVBj0ax9nXRtyuhGBhFZfJ-DEAXdKhbiYihvDJtj8Z1Y532sUEa0MtPSx9CYHF3XCrVYProzGaA8sEpn61251Ysch0WClaMFfikD29a8I99KFJi6gESgH76LR1A2VQlNUpL6auHoP72DIYav4_Gn0khyREfYFtBCGzq3F8VPFyM9cvuIhViCZwcYtFypr-pW5-0myt5q4TyKddH_OmbfaA4UPHdysi7Lu7htw7aTTUkDUaHmCYrLPFpVH5hotp9oFBfbuFnBpj8e1e2lbSKD-zWHjh83pj3ASVt2toZbApjORJetN9Sdtkl0PSOwcLZFRtjHUIHbLubVYlh13jjmrugSTlxTngHI1vMQNvcYjw38urf7CZy4Sss0HnMC-cYoqn-Ha2nkulPDLn48REVTKs9N7R9goOunVj9Byu2xfKrOLM2LQ1epYF3Ni4lId-F1p4ANAc8FjSx2l1tN-3EifBXR7lMXXHxyGLZSOzfBYTyuUGf_4EQtK1MZ7RTgHXttvzj2JN1lM_O3W30Bllb1N4jQqpWAkOH9Ct3yAcWnjSCFIR94G15woQbjqLw1loA-ZTphq_v2aq1iH93avfupyk4rcue3mQ62W1mANnjpUKPjqWQKmfshztFHfSI23lpLhlBfZERfjfVCMIrncnPZyllRgOvpwmcwghjW1349sylwyZZnVZsCxlH_5wnDmdU5WDCX0lzTPTDbgDVfEUgxW8btc.LbJJhCMgkUSjOEzMBYCDSw" />   
+  <input type="hidden" id="operation-field" />
+  
+  <section class="login-offline-two-factor">
+    
+    <div id="front-error-panel" class="hidden-error">
+  	  <div class="icon"><i class="fas fa-times-circle" aria-hidden="true"></i></div>
+  	  <p id="front-error-message"></p>
+  	</div> 
+    <section class="main-container">
+      <main>
+        
+          <h1>Confirme sua identidade com a Verificação em duas etapas</h1>
+        
+        <section class="disclaimer">
+        
+          <p>Clique em <strong>Gerar código de acesso</strong> em seu aplicativo gov.br e digite abaixo o código gerado.</p>
+          <input tabindex="1" onkeypress="submitOnEnterKeyPress('enter-offline-2fa-code')" name="otpInput" id="otpInput" type="text" value="" inputmode="numeric" placeholder="Código de acesso" autocomplete="off" min="0" max="999999" maxlength="6" />
+          <div class="mfa-recovery-section">
+	          <a href="#"  class="button-link" onclick="verifyMfaRecoveryAvailability('5bc7ca76-efac-4b3d-9ced-05c3dda9e3f3');" tabindex="2">
+	  	        Estou com dificuldades para gerar o código
+	          </a>
+	 	      <span id="mfa-recovery-link-id" class="mfa-recovery-link-loading">
+	 	          <i class="fas fa-spinner"></i>
+	          </span>
+          </div>  
+            
+          <section class="remember-device">
+              <input class="gdd-checkbox-input-default" type="checkbox" id="device" name="device" value="authorized">
+           	    <label for="device"> Não solicitar verificação em duas etapas novamente neste navegador</label>
+              </section>
+          </section>
+        
+        <section class="actions">
+          <button type="button" onclick="submitOperationForm('twoFactorForm', 'cancel');"  name="operation" value="cancel" class="button-cancel" tabindex="3">Cancelar</button>
+  	      <button type="submit" id="enter-offline-2fa-code"  name="operation" value="enter-offline-2fa-code" class="button-ok" tabindex="2">Confirmar</button>
+  	      <script>document.getElementById("enter-offline-2fa-code").addEventListener("click", e=>onOtpSubmit(e))</script>
+  	    </section>
+  	    
+  	    <section class="instructions">
+  	      <div class="collapsible">
+  	          <div class="instructions-header">
+  	         <h1 >Veja o passo a passo completo:</h1>
+  	           <i id="instructions-chevron-id" class="fas fa-chevron-down" aria-hidden="true"></i>
+  	          </div>
+  	       <hr/>
+  	      </div>
+  	      <div class="content">
+  	        <ol>
+  	          <li>Acesse o seu aplicativo gov.br</li>
+  	          <p>Abra o aplicativo no seu celular, não é necessário acessar para gerar o código de acesso. </p>
+  	          
+  	          <li>Clique em "Gerar código de acesso"</li>
+  	          <p>O botão está localizado na parte de baixo da tela inicial do aplicativo. </p>
+  	          
+  	          <li>Insira o código no campo indicado acima</li>
+  	          <p>Uma vez com o código na tela, digite no campo indicado e depois clique em "Confirmar" para acessar sua conta.</p>
+  	        </ol>
+  	        <p class="ready">Pronto! Verificação realizada!</p>
+  	        <hr/>
+  	        </div>
+  	    </section>
+  	    
+      </main>
+      
+      <aside>
+  	      <img src="/assets/govbr/img/2fa-instructions.png" alt="Ilustração de um celular mostrando o processo de geração do código de acesso no aplicativo gov.br" />
+  	    </aside>
+      </section>
+    
+  </section>
+  
+  <!-- Modal de ajuda para recuperação de 2FA -->
+  
+  <section class="modal-hint-recover2fa">
+    <section class="modal-content" >
+  		<a href="javascript:void(0);" onclick="closeModal('modal-hint-recover2fa')">
+  			<i class="fas fa-times xmark-modal-button" aria-hidden="true"></i>
+  		</a>
+  		                
+        <h1 class="colored-link" style="margin-top: 1em;">Está com dificuldades para gerar o código?</h1>
+        <p>Siga as instruções abaixo para resolver rapidamente.</p>
+        <ul>
+            <li><strong>Não estou recebendo o código.</strong></li>
+            <p>O código não é enviado por SMS. Para obtê-lo, acesse o aplicativo gov.br e toque em "Gerar código de acesso".</p> 
+            
+            <li><strong>O código de acesso que informei não está funcionando.</strong></li>
+            <p>Para que a verificação em duas etapas funcione corretamente, verifique se o seu celular está com data e hora automáticas ativadas. Você pode ajustar isso nas Configurações do aparelho ou usar a hora fornecida pela rede.</p> 
+        </ul>
+        <hr/>
+        
+        
+        <div id="account-enabled-to-recover-panel">
+          <h2>Ainda está com dificuldades?</h2>
+          <p>Você pode recuperar a Verificação em duas etapas de forma simples e rápida utilizando o seu aplicativo gov.br.</p> 
+          
+          <section class="modal-actions" >
+          	<button class="button-cancel" type="button" id="btn-close-modal-hint-recover2fa" onclick="closeModal('modal-hint-recover2fa')">Cancelar</button>
+          	<button class="button-ok" type="button" onclick="submitOperationForm('twoFactorForm', 'generate-2fa-recovery-qrcode');"  name="operation" value="generate-recover2fa-qrcode">Iniciar Recuperação</button>
+  		  </section>
+        </div>
+        
+        <div id="account-not-enabled-to-recover-panel">
+          <h2>Recuperar acesso à conta gov.br</h2>
+          <p>Para recuperar o acesso à sua conta gov.br entre em contato com a central de atendimento.</p> 
+          
+          <section class="modal-actions" >
+          	<button type="button" class="button-cancel" onclick="closeModal('modal-hint-recover2fa')">Cancelar</button>
+          	<button type="button" class="button-ok" onclick="window.location.href='https://e.gov.br/2fa';" >Solicitar Atendimento</button>
+  		  </section>
+        </div>
+  	</section>	
+  </section>
+    
+</form>
+
+
+
+
+
+<footer> </footer>
+<script src="/assets/vendors/jquery/jquery-2.2.4.min.js"></script>
+<script src="/assets/govbr/js/scripts.js"></script>
+<script src="/assets/govbr/js/operations-strategy.js"></script>
+<script src="/assets/vendors/jquery/jquery.maskedinput.js"></script>
+</body>
+
+</html><script>
+    focusOnLoad('otpInput');
+
+    function onOtpSubmit(event) {
+    	var otp = document.getElementById('otpInput').value;
+
+    	var emptyOtp = !otp || otp.trim().length === 0;  
+        var nonNumericOtp = /\D/.test(otp);
+        var invalidLengthOtp = otp.trim().length != 6;
+
+        if(!emptyOtp && !nonNumericOtp && !invalidLengthOtp) {
+        	document.getElementById("enter-offline-2fa-code").disabled = true;
+        	submitOperationForm('twoFactorForm', 'enter-offline-2fa-code');
+            return;
+        }
+    	
+        document.getElementById("front-error-panel").classList.remove("hidden-error");
+        document.getElementById("front-error-panel").classList.add("br-message");
+        document.getElementById("front-error-panel").classList.add("error");
+        document.getElementById("backend-error-panel")?.classList.add("hidden-error");
+        event.preventDefault();
+
+        if (emptyOtp) {
+            document.getElementById("front-error-message").innerHTML = "O código deve ser informado.";
+            return;
+    	}
+        if (invalidLengthOtp) {
+            document.getElementById("front-error-message").innerHTML = "O código deve conter 6 dígitos.";
+            return;
+        }
+        if (nonNumericOtp) {
+            document.getElementById("front-error-message").innerHTML = "O código deve conter apenas números.";
+            return;
+        } 
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const checkbox = document.getElementById("device");
+
+        // Detecta o sistema operacional pelo user agent
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        if (/android/i.test(userAgent)) {
+            checkbox.classList.remove("gdd-checkbox-input-default");
+            checkbox.classList.add("gdd-checkbox-input-android"); // Aplica a classe '.gdd-checkbox-input-android' para dispositivos Android
+        } else if (/iPad|iPhone|iPod/.test(userAgent)) {
+            checkbox.classList.remove("gdd-checkbox-input-default");
+            checkbox.classList.add("gdd-checkbox-input-ios"); // Aplica a classe '.gdd-checkbox-input-ios' para dispositivos iOS
+        }
+    });
+
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+
+    for (i = 0; i < coll.length; i++) {
+      coll[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var content = this.nextElementSibling;
+        if (content.style.maxHeight){
+          content.style.maxHeight = null;
+          document.getElementById("instructions-chevron-id").classList.remove("fa-chevron-up");
+          document.getElementById("instructions-chevron-id").classList.add("fa-chevron-down");
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px";
+          document.getElementById("instructions-chevron-id").classList.remove("fa-chevron-down");
+          document.getElementById("instructions-chevron-id").classList.add("fa-chevron-up");
+        } 
+      });
+    }
+    function verifyMfaRecoveryAvailability(csrfToken) {
+      document.getElementById('mfa-recovery-link-id').classList.add("mfa-recovery-loading-active");
+   	  $.ajax({
+   	    url: '/login?operation=verify-mfa-recovery-availability',
+   	    type: "POST",
+   	    dataType: 'json', 
+   	    data: JSON.stringify({
+  	   	   token: 'eyJraWQiOiJsb2dpbkZsb3ciLCJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..IVzUAmAPjb-OaWAS.QkGJWXE3CMx3Toc-UBPXbFaEx4C_0DEymuu8YuiSMROVd89Js1x8FYckZ_qorkmTcizRniAVf--rPL0bI9r_-B3NN_fNaOAjTuArhnaGonV9h1Lfh5kIBfWnQcj5pPvEEVypv-71t2x-UTyBu96b0IlFFg58D8y2q6WZeensaF9bVqPhD5KLOPSHFE1oe0ULo1NDQW-DU9dmheC3ghfuJ-Ia_HmWFIQsYYHJUqnArqGASeE-VdRBpZ2X5f6VGzFwkQgEhIKHXTFtgg8YdFiSM-JMhT0dM9iE5hR90kBAXQPX3ZLtFtQCvO9TpB59_RD8bU4ClLSboIZtP60agb9xRzIxP_CX2oQavnxbhHWDk2SUAFybc8kZPQ_oRrT-jW98cCPU2dqxrIhBTvBgfH2WPThTXQWkdth8gUeAT1QLJI93IiI6maaSd7D8Vj6eteTpCEgq9uMu11Hy-3eUrirgTnoeAr8R9THyJKHdY_TN2q7niKCMzOm2PDtcRlU90htjrYJAl8e_SIymRNfMYlwc0TWWcr3XoGRu43mx3CsTVfPZcNrGUfGU1JVkzzGBkXbSW4VMa-paHjoYuqV3F9zqSrHhs7loqHcUi1Ymix9HwefPUfRHP3zgerUvW3Awef95QtrVvzEqkOpgPxjNRqt9LvHkILadyfg-S-cduJ_CUovNEHksiCfjvyn7n4k1We9Py7lVd3xQtQJkl8H6fU9ksKyavu9WMqTEt3pp0KkACHeu_4L8YKb_Vn40kxYy49me5b_QCaiKgVn21wtPCvsFAnxrPgB6yd07Jxfe62FX3QUAR0KrUwRWAxvTgQg4F-XLXINg5zvbYbjHG8mxvf-oigZmEtyq7L_LEFzlRen3HwxeaW36NE8dH_Z0rykJtI7Of8jAdcKqLn8kOtZxMrl_R6WCwocb9PqDC0YaYzvIskzrlDm4AHSe8W2CWiDe3nL5HBN5b46GS5yo2ejVt0LR6VQObQunjXy1G_HIrHqeoJ72SeRZln4o5t0NXHjtmfkjHQbSDNuU5bcXABPHMJxfInUZ-ggcrAb1Z-BaZ-PoL5oWZnCJ7a35dIw9cmxXebrjTYxmtP-tLlDMgjvf1iVHpF3udou4O3lhNWKa5pk4WU_Ic6tgnW6HM07erTxC1okrLFpEiJ72thJXJpNKQQuxTHDDqFbGJsuihK6U_1BJW-TZruy6gWO2jnqqTgzRuuRKtXYti0ayyAU-ziuPrYdVi_29YH454pb9c3Iv-7sVXcvulENd5Gr_61nz_GzVTFfUB2xiumuwVWHDjUPdPkcTLVzrKskjal8kmMnW2O2E2Hzw4J9IY9QTHv-12cbacTAl0Rck60FTGWoXxsA6Eg9KYghM5rboIG1gmRA5UeaKiDyQmNPdZ8HqgLrYwQ5RrC3gr5cYcgYImSN1AeVxxj9aNIjle1OKbWdyhZHyhtC-g6QM4r3qmYR4hUWDU7UOrf3DaqqNnf6n7aJ0os0scKhXWTPFIxLKeKTCv7HEtl6n6mMyq0O7nCmvGxaukpfIdkVMln1Xlm0ChLFGCSmBmQcRpcNuh-P0y64QIWzhosea3Xbo4itk8CLW1w950Px4GB2t8PyUtywU8T6n0HgXWPC-2Vi29uxrQfivRzIMaxnXb1Ew5DuPRSDqfezU6FA3fHjICnDT9VnXzDrqgpFW8MhV06RkAaAsxHPwDHGY8bIvJkaKhsx_eWjMtUQUpXGxhGpR1kC2GM5-QudS8Mx0UX5yPFHYKAuAD3Y-Aav1vpJzFZX99wCTXyb7DrYyoRGg2ntKZ1uAXkxAl1pcTfV1-3W0r8DfK2Vkwp844DbDDDbbOazUgnsgGM_5ob-qU8FjhjswhgC7NLn-1uXreMMMPPZval-Jjk84TwB8k0346lgplyKfpdVvFLGYgXOYeGSbfNO7RZChcan99o2RtS1bjUXBSMnOAP784tRiE3H8BeiaRnyjuZ6wnHiPiKL-01cW0E8-15LolcVZaH2BYqKJ-DS0Qiizu7QInhYhy-mABY7pgQEWt_TyfNmdY-P7RHUoAe_686fIsa63cBlUMHrcXI8CZSjs8n65ye1BeHaGWm16iCjBEwkYSX9HO4uYHKtNbkROrOUIv_JbP4TDEfrnrfPaAYbHA99jh5PXq0Ece9wpOBASUV2CVX5gar_ByyLlRm8UoNHpqWyxhWefw3bqtfuwSMsv2uvhzqEY67zjcGhReVEOW6ixJ31f2SeTYfCSDunYFb3FJZ6Q8IzFx6SCqhcBkGtp4i3mLJgv_uzQUii2fGZ4NZ4CSJTIhz4ZkkMBwkxaPHF5yJJXTeHGqf6W90tWh5Hbb3v59MgsgVOvNW9FCFeW5kKz5ciC5wxJQsKFnq0Ooo3wftbrtgzAnSx-VRSSCBvB00kQz44vQa6SPMsdOJiMGaLVe0-vBH_7o5Ig9ee9Q7BOml5cqR24lTDmxqsduhU38Zdr8P2t3ynazyELFHCuN07O860JQuZ39p3XpM8xGmVLn0QPYdPSLxRfjafGcxb6P2GzoEmmNykTRqbBxpIk2SLYyfFIbJfNjmKFFKv0n5ti5wl6_1x5So9TEB-nH6X0NTB2Tu66Dx5MGAlTmNmoip8eA8MN7k3lUsq1FqF__FESfY4R8AyBvbaK5QJwkaq6vWgwhD8Fh4qcOF_3adll03ONONMHY_ajt6adHmUlLJ-bs2no_LkOgLdunmCV5HLISA1RTlMa8VZ7ShlAOl_apDpaj6aJ9XJ6xsk5tIQZydQYhXbrJsVdwm0U60HOaycwXIC-3aUmTdqPdSuwhaGuecD9EBBGC458H38rawE0Vbk-ePtItE9zyhaAgKWi1BJY_lbqvtzFbECip01p3thaEZAs7SderNBZzaroBmRHudGeN6RrJjROmkm8oORNVQEFdUlQJOv8zGLZd-pC-85Q6Gt9dzVISE-n1ckt7T2Zyb82e34ooGrqhpY_nwg3Ix5E3f3SF1Eh258SsjLFVIObfYPsJez4YqNRZacp6bShKH_q2spTdjrF9puCncUyWykVzmxYFIz-Eor55Iw-MNqtigvpbYDrVNb1JbXyjuBUE-KGXFQYyaTczQNw49_tDLhlW1s9ihkIuhUw9vFPQPBR5hcVnWAHLZcpLkDdzR3orcHJV8p4KLDiMtVtjfVqy8knfwQd46d7uLQLG2GYCNGj6c02ijcvV5OYPTozchM4DMRQQChcqijskj-XYFP_YoTCuL9lC2oWaf-CmlKKb1UcM2u1DQlQCmL5JSCVFWb5g4PoheX-N7alVdPwBF5FQ6NPumAUFh_ZTGzOs4zFoujDmMWA5JSbjW3OwZHMSFxZLBlnWulaZwWriAGG8AzfCWVDEs1XE9V7yjAn2Vf19fUry_5cDT1F0ktltdfZx-oLd-IlMLom-bpaHyCQV8Z4yMBtfjeNBxgQzIdErNruc0Gyytvg7ua7uJ9k-QNDis_eKXFGQ1vFsHIhwHrtdGfxe330fcljK8QLLH5kEFrUoOgYqDLr4R6B71_hYQtUobiLW_-x-GcKzYPT7E-U5zlBehiNDRSwRPKKztPibeXtaKqYbCVAe01HlJxC3M_oFKOImUUf_5mZd-jSwCzPUx5gyxfNAqdrmnI8A6ltibABJsuHQJFNfOU0fh95ASrfbpeK1CBmZwGiCO4tLtkhXGbEXXB04dUQxFRyJ0w_kvaQp1V3FtSZdnZAnle-xi_FbbxPtsoMN9HRdLp9I7Ol-usfKD0ZK-TLS3SA2LnWGScH8B-52jde75eNMl4eq8D8HF_ZLcvw6qyMgrx17lDey5Pxy56OLY7xMWLa-Nv9QTr8jMSu44w2iTo1CHX5y2ygT2PT00OEZZvRaDBhWKHiFNGUyxAzrLdwsaoi8s1nWM4l_3LUitjx1v3mKpAzMYg6z4wO2tBpEeTX7T7Tokta7o1ECDI2WM_fHew9sG0t7z4dP-dKrFMl8TnqErNgVH4XaYkq_9fmqFnneu8e9oHhrL_9FQ7B2wUEjpRP37uVbISPVNZvrA7S4jc1YoK0kwE5EqI-Aqa2-FJX-Pvsg-kbq3uWLvZnlTmZqdxrKYRGP_-i4F0W0fEcyIjxu_uiMd-oBOBaCAlBq1BEaDhGIQaKpNsTDT7ioIk1Chb4JKEUUyvdNBanH05dtl5qpVA7IbgsbRzWmT1_FB0wK04qByhgcutLdp9mcBPthLf50HulesZpDSx9atJgXe8bvPmIJdyEgwl1pyfIPbwEpNUjSNeJ95l0RnWAj2bfcIoKmdgbdQe-Zkq-XFB6OloMy29D2kO1MLf42eOGMLmz21Y29Olx5VklAmrJks8uMVT81GhpKR6YDlfmLqbTIv6uYjPKEoDhQGBwU800Duh524AjqNSSdHoYv4YBk251M8odVnCiuO9D_BDvRdMP4Ou_mLLWRNzws7iB7zDdxb9paGMRztJzmTgXIXXKziJ5NVGG0XUM04GdETZu32o1CtVKxujPhF_2uLNQEFxJvzEK2aFtDsPrcNR0XrvKlorCjKMPlnWe2C5u00EOmAOAXoZQCVMAoxE61EFqQcxttj8DnrfMJjil4AF5xOGhppD9nuuhyU_EWPvw523p1C8hc4UwFehM_F12wTq24sFqvL3-nMlfMCsEJmpeXemaDaSwPEiBOFWijoF_ryWKr1-Fq1GSuK17pe4zkYzf7Zih0OZWCbwxQFR8lvcl7qX7kuj0QdqMa3I16n3TxzfOPxiOGTtA_Vqkzhtf4-qE5dfOf-xX8ySuiCCiZVKFzYSkqlpM9y8p-hASOjW4AZ2VsSfnc23cdnzzeqBhUrcZWx_Ruo388UqeRIZKjM7-6KYUcJzr6UuWvhS-5DXCAJuqj7t46O6cZornltsq272P_rHLWeGlAHoYQtI1fmIS5MFVuSLuim4EY-x1R2LoE-tRLEbgVZ_eKJw_dbKiw5yAxV55E9CLott22W9orN4ssQgFRt7UKRXCFXOk6NRLJvuX3fXudNOgO8c3wIPeT5bY6feAFayHEeFFXJ0b67YJce1dRhYAtBbpSbyrD-Z-jOcKGMlTAAlhWtR3I6czxf2w1ji4I3MLGf7C_9LJkycMlf1n_FMFp8A1P5o8DQrGOzc-np5XPhrLm9BEcwmeW9x48AS7phY0zg7JB9CBLwK_bEcnZqI94if-H46Spuc59CKtFG03riKS5qAqMaCVx1--jUICHF9n8Qv6PmiaqEsGb0_2lvB6nV535Ot-JLr-jfdeY1zivmh8J-CcRko1k3z2KmJkOoYHoY3jok2ldfMu3hHIiUJoRZemmtgIhedx31cOsLwYITIuf1n2_DOVDMhCQIANcY4JCfkuwXi-4QRlvj5xdctTPj33rRlzkDFfUOdddIo4Yt2DgNYL0sPaF4Vzk2kD4tK1RPZ-Mnc6laUdqlgfkB2ceJX8zH9Dho-ijQeDgOh-xSQJJQEViAMvIpwyuv4DegCcA7f3h8m89XDCDFuOW2z2j9gdAvEFzk7QB62XlcaQ5u8hFieV_Wd4QTBPQ0YwRu3qDRwGWe_weOd34aQZYEVsIE8j8maWnZEw7KRk6Y2z8WPz8ODdbHa0O9aaU9xjW2wCOjocIlUUzWWtMy_ZEt01UvU9puoymDWO1DaOwkd7o65QOOWh47_s8Q9JyL8toaXcW3z1jIttTzer0jMwx81vtNsQSQYr4rhbfRcmvt7UuET9EOhAFAINY_Oc-rolbJc7B-hYoy9zvG91ku1kHSg3lIMv1GpYN-ANLrJx3PgNMNRfiKOLc_Awz4eezcOheVbR35Uo9fAQFY8BAtHAENN8K-2mJwXh1Pf_wHWKOQ6wiLPYPyp8B185DOKKhNYfU9mVBj0ax9nXRtyuhGBhFZfJ-DEAXdKhbiYihvDJtj8Z1Y532sUEa0MtPSx9CYHF3XCrVYProzGaA8sEpn61251Ysch0WClaMFfikD29a8I99KFJi6gESgH76LR1A2VQlNUpL6auHoP72DIYav4_Gn0khyREfYFtBCGzq3F8VPFyM9cvuIhViCZwcYtFypr-pW5-0myt5q4TyKddH_OmbfaA4UPHdysi7Lu7htw7aTTUkDUaHmCYrLPFpVH5hotp9oFBfbuFnBpj8e1e2lbSKD-zWHjh83pj3ASVt2toZbApjORJetN9Sdtkl0PSOwcLZFRtjHUIHbLubVYlh13jjmrugSTlxTngHI1vMQNvcYjw38urf7CZy4Sss0HnMC-cYoqn-Ha2nkulPDLn48REVTKs9N7R9goOunVj9Byu2xfKrOLM2LQ1epYF3Ni4lId-F1p4ANAc8FjSx2l1tN-3EifBXR7lMXXHxyGLZSOzfBYTyuUGf_4EQtK1MZ7RTgHXttvzj2JN1lM_O3W30Bllb1N4jQqpWAkOH9Ct3yAcWnjSCFIR94G15woQbjqLw1loA-ZTphq_v2aq1iH93avfupyk4rcue3mQ62W1mANnjpUKPjqWQKmfshztFHfSI23lpLhlBfZERfjfVCMIrncnPZyllRgOvpwmcwghjW1349sylwyZZnVZsCxlH_5wnDmdU5WDCX0lzTPTDbgDVfEUgxW8btc.LbJJhCMgkUSjOEzMBYCDSw'
+   	    }),	
+   	    contentType: 'application/json; charset=utf-8',
+   	    headers: {
+   	      "X-CSRF-TOKEN": csrfToken
+   	    },
+   	    success: function(result) {
+   	      document.getElementById('mfa-recovery-link-id').classList.remove("mfa-recovery-loading-active");
+
+    	  document.getElementById("front-error-panel").classList.add("hidden-error");
+          document.getElementById("front-error-panel").classList.remove("br-message");
+          document.getElementById("front-error-panel").classList.remove("error");
+          document.getElementById("backend-error-panel")?.classList.remove("hidden-error");
+   	   	    
+          if(result.accountEnabledToRecover) {
+            document.getElementById("account-enabled-to-recover-panel").style.display = "block";
+            document.getElementById("account-not-enabled-to-recover-panel").style.display = "none";
+          } else {
+            document.getElementById("account-enabled-to-recover-panel").style.display = "none";
+            document.getElementById("account-not-enabled-to-recover-panel").style.display = "block";
+          }
+          $("#token").val(result.token);
+          
+     	  showModal('modal-hint-recover2fa');
+   	    },
+   	    error: function(xhr, response, text) {
+  	      document.getElementById('mfa-recovery-link-id').classList.remove("mfa-recovery-loading-active");
+  	      
+		  document.getElementById("front-error-panel").classList.remove("hidden-error");
+  	      document.getElementById("front-error-panel").classList.add("br-message");
+  	      document.getElementById("front-error-panel").classList.add("error");
+  	      document.getElementById("front-error-message").innerHTML = "Sistema indisponível no momento. Por favor tente novamente em alguns minutos. (FERL000001)";
+  	      document.getElementById("backend-error-panel")?.classList.add("hidden-error");
+   	    }
+   	  });
+   	}
+
+</script>

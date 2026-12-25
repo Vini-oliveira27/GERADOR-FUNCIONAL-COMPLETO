@@ -1,0 +1,112 @@
+{
+   "active_security_layers": {
+      "message": "Camadas de segurança ativas:"
+   },
+   "an_error_occurred_contact_your_admin": {
+      "message": "Ocorreu um erro. Contate seu administrador."
+   },
+   "application_policy": {
+      "message": "Política de aplicativo"
+   },
+   "apply_pii_masking": {
+      "message": "Aplicar mascaramento de PII a capturas de tela e dados"
+   },
+   "block_context_menu_actions": {
+      "message": "Block context menu actions"
+   },
+   "block_context_menu_and_clipboard_actions": {
+      "message": "Bloquear downloads de arquivo, menu de contexto e ações da área de transferência"
+   },
+   "block_download_actions": {
+      "message": "Block file downloads"
+   },
+   "clear_log": {
+      "message": "Limpar log"
+   },
+   "continues_authentication": {
+      "message": "Autenticação contínua"
+   },
+   "copied": {
+      "message": "Copiado!"
+   },
+   "copy_to_clipboard": {
+      "message": "Copiar para área de transferência"
+   },
+   "download_log": {
+      "message": "Baixar log"
+   },
+   "enable_verbose_logging": {
+      "message": "Ativar registro detalhado"
+   },
+   "epm_protection_enforced": {
+      "message": "Proteção EPM aplicada"
+   },
+   "idira_secure_web_sessions": {
+      "message": "Idira Secure Web Sessions"
+   },
+   "idle_time_out_num_min": {
+      "message": "Limite de tempo inatividade de $num$ min",
+      "placeholders": {
+         "num": {
+            "content": "$1"
+         }
+      }
+   },
+   "log_cleared": {
+      "message": "Limpo!"
+   },
+   "pedometer_lock_enabled": {
+      "message": "Bloqueio de pedômetro habilitado"
+   },
+   "secure_web_sessions": {
+      "message": "Idira Secure Web Sessions"
+   },
+   "session_id": {
+      "message": "ID de sessão"
+   },
+   "session_id_copied_to_clipboard": {
+      "message": "ID de sessão copiada para área de transferência."
+   },
+   "session_protection": {
+      "message": "Proteção de sessão"
+   },
+   "settings": {
+      "message": "Configurações"
+   },
+   "step_recording": {
+      "message": "Gravação de etapas"
+   },
+   "step_recording_of_policy_name_started": {
+      "message": "Gravação de etapa $policyName$ iniciada",
+      "placeholders": {
+         "policyName": {
+            "content": "$1"
+         }
+      }
+   },
+   "step_recording_of_policy_name_stopped": {
+      "message": "Gravação de etapa $policyName$ interrompida",
+      "placeholders": {
+         "policyName": {
+            "content": "$1"
+         }
+      }
+   },
+   "sws_epm_integration_log": {
+      "message": "Log de integração SWS-EPM"
+   },
+   "sws_extension_log": {
+      "message": "Log de extensão SWS"
+   },
+   "there_are_no_sws_security_layers_applied_to_this_application_session": {
+      "message": "Não há camadas de segurança SWS aplicadas a esta sessão de aplicativo."
+   },
+   "user_action_blocked_from_policy_name_according_to_your_organization_policy": {
+      "message": "Ação do usuário bloqueada em $policyName$, de acordo com a política da sua organização",
+      "placeholders": {
+         "policyName": {
+            "content": "$1"
+         }
+      }
+   }
+}

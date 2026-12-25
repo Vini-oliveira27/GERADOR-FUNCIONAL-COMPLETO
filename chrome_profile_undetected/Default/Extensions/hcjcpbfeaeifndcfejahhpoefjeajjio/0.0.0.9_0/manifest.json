@@ -1,0 +1,24 @@
+{
+   "action": {
+      "default_popup": "popup.html"
+   },
+   "background": {
+      "service_worker": "./background.js"
+   },
+   "description": "Access and export your digital certificates from the certificate store.",
+   "externally_connectable": {
+      "matches": [ "https://*.signingdesk.com/*", "https://*.digitalsign.pt/*", "https://*.digitalsign.com.br/*", "https://*.digitalsigncertificadora.com.br/*", "https://*.up.pt/*", "https://*.signingdesk.com.br/*", "*://localhost/*" ]
+   },
+   "icons": {
+      "128": "android-chrome-192x192.png",
+      "16": "favicon-16x16.png",
+      "32": "favicon-32x32.png",
+      "48": "android-chrome-192x192.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuUc08NQ+coSQJvsNGgWJLc+CqovIuzF2JEfV3Fbfp4gIlj4RApswEY52p+jSiLiPU5GiRBcwbCe4N+6TFJWM2TVe/17R28vicPbNt1McNeMoHgCJUA+eXwNWnJhr47XtOkq6WTmF4t0Z+lGn1qttZkPnt/F84oe31JnuyHhZGO96F7mZll8N/dDiD+ZzudvBLR1mYGX+n1Gw+ESbF65QKzJRmhrzbZq4eUj6CQwGl7wnoCu4H/6oSYlFzw0/kFBz7zN8JmYZT2gO5RvsdTLazhMvTqkppWP1UyHPdd8pDXw1igao6KGBdj6VMlaMpL8XBMysAbaMIigKu1+CHazKiQIDAQAB",
+   "manifest_version": 3,
+   "name": "eId Middleware",
+   "permissions": [ "nativeMessaging" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.0.0.9"
+}

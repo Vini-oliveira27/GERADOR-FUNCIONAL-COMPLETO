@@ -1,0 +1,42 @@
+{
+   "action": {
+      "default_popup": "popup/popup.html"
+   },
+   "background": {
+      "service_worker": "js/background.js"
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "css": [ "css/session-control.css", "css/toast-message.css", "css/session-control-popup-message.css", "css/user-app-logout.css" ],
+      "js": [ "js/content_script.js" ],
+      "matches": [ "\u003Call_urls>" ],
+      "run_at": "document_start"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
+   },
+   "default_locale": "en",
+   "description": "Protect web-apps with Idira Secure Web Sessions. Offers step-recording, continuous authentication, and session protection.",
+   "host_permissions": [ "\u003Call_urls>", "http://*/", "https://*/" ],
+   "icons": {
+      "128": "images/regular/128.png",
+      "32": "images/regular/32.png",
+      "48": "images/regular/48.png"
+   },
+   "incognito": "spanning",
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnAF/etGuN0pt+vNHng142BEto5ooYjjn5Ohk9E6xQScLd8eQky9mw1L7o4/22dNL6ABXypJyt3w8i9lAeVu39RRh0AcbwkQs3t3tLdMue7chdmJTJCfHPQTNh4QEKzqo210dLpAxACYsUX/aujh0hKqYqB60SGGCe0cqQZJexDIJKPm6PVw8RX6Jxh8Z0GXlkxJPlQVOls1tykvca4Ge/oESfjy9/OvnuU48XRR7x1LXWY4n/EZwy4KMsNTtDEUrRvCKchMG9I97HVeU9iGO0PG23gmrdDYgdjCgh/R+1GMC+z5NxLnY8eyVRQNQTz/JLH8WCE1WyaFI+MHYh7OTywIDAQAB",
+   "manifest_version": 3,
+   "name": "Idira Secure Web Sessions Extension",
+   "permissions": [ "activeTab", "storage", "scripting", "tabs", "webNavigation", "alarms", "notifications", "nativeMessaging", "downloads", "unlimitedStorage", "cookies", "webRequest", "declarativeNetRequest", "declarativeNetRequestWithHostAccess", "declarativeNetRequestFeedback", "offscreen", "system.cpu", "system.memory" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "2.5.15504",
+   "version_name": "2.5.15504(prod)",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "ca-iframe.html", "mfa-iframe.html", "sc-block-url-iframe.html" ],
+      "use_dynamic_url": true
+   }, {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "css/*", "fonts/*", "images/*", "offscreen/*", "js/clipboard-protection-injected.js" ]
+   } ]
+}

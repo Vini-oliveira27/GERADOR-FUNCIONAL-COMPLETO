@@ -1,0 +1,151 @@
+{
+   "active_security_layers": {
+      "message": "Active security layers:"
+   },
+   "an_error_occurred_contact_your_admin": {
+      "message": "An error occurred. Contact your admin."
+   },
+   "application_policy": {
+      "message": "Application policy"
+   },
+   "apply_pii_masking": {
+      "message": "Hide credit card and email information"
+   },
+   "apply_realtime_watermark": {
+      "message": "Apply watermark overlay in real-time"
+   },
+   "apply_timeline_watermark": {
+      "message": "Apply watermark to screenshots"
+   },
+   "block_context_menu_actions": {
+      "message": "Block context menu actions"
+   },
+   "block_context_menu_and_clipboard_actions": {
+      "message": "Block clipboard actions"
+   },
+   "block_download_actions": {
+      "message": "Block file downloads"
+   },
+   "clear_log": {
+      "message": "Clear log"
+   },
+   "continues_authentication": {
+      "message": "Continuous Authentication"
+   },
+   "copied": {
+      "message": "Copied!"
+   },
+   "copy_to_clipboard": {
+      "message": "Copy to clipboard"
+   },
+   "create_rule": {
+      "message": "Create rule"
+   },
+   "download_log": {
+      "message": "Download log"
+   },
+   "enable_verbose_logging": {
+      "message": "Enable Verbose logging"
+   },
+   "epm_protection_enforced": {
+      "message": "EPM protection enforced"
+   },
+   "idira_secure_web_sessions": {
+      "message": "Idira Secure Web Sessions"
+   },
+   "idle_time_out_num_min": {
+      "message": "Idle time out $num$ min",
+      "placeholders": {
+         "num": {
+            "content": "$1"
+         }
+      }
+   },
+   "log_cleared": {
+      "message": "Cleared!"
+   },
+   "password_replacement": {
+      "message": "Password Replacement"
+   },
+   "password_replacement_simulator": {
+      "message": "Password Replacement Simulator"
+   },
+   "pedometer_lock_enabled": {
+      "message": "Pedometer lock enabled"
+   },
+   "rule_enforcement_message": {
+      "message": "Session Control Rule Enforced. User Action Blocked"
+   },
+   "rule_triggered_message": {
+      "message": "Session Control Rule Triggered."
+   },
+   "rules": {
+      "message": "Rules"
+   },
+   "sc_action_type_url_allow": {
+      "message": "Allow browsing"
+   },
+   "sc_action_type_url_block": {
+      "message": "Don't allow browsing"
+   },
+   "sc_action_type_url_mfa_and_allow": {
+      "message": "Request MFA & allow browsing"
+   },
+   "secure_web_sessions": {
+      "message": "Idira Secure Web Sessions"
+   },
+   "session_control": {
+      "message": "Session Control"
+   },
+   "session_control_rules": {
+      "message": "Session Control rules"
+   },
+   "session_id": {
+      "message": "Session ID"
+   },
+   "session_id_copied_to_clipboard": {
+      "message": "Session ID copied to clipboard."
+   },
+   "session_protection": {
+      "message": "Session Protection"
+   },
+   "settings": {
+      "message": "Settings"
+   },
+   "step_recording": {
+      "message": "Step Recording"
+   },
+   "step_recording_of_policy_name_started": {
+      "message": "Step recording of $policyName$ started",
+      "placeholders": {
+         "policyName": {
+            "content": "$1"
+         }
+      }
+   },
+   "step_recording_of_policy_name_stopped": {
+      "message": "Step recording of $policyName$ stopped",
+      "placeholders": {
+         "policyName": {
+            "content": "$1"
+         }
+      }
+   },
+   "sws_epm_integration_log": {
+      "message": "SWS_EPM Integration log"
+   },
+   "sws_extension_log": {
+      "message": "SWS extension log"
+   },
+   "there_are_no_sws_security_layers_applied_to_this_application_session": {
+      "message": "There are no SWS security layers applied to this application session."
+   },
+   "user_action_blocked_from_policy_name_according_to_your_organization_policy": {
+      "message": "User action blocked from $policyName$ according to your organization policy",
+      "placeholders": {
+         "policyName": {
+            "content": "$1"
+         }
+      }
+   }
+}

@@ -1,0 +1,1 @@
+(()=>{"use strict";document.querySelectorAll("[data-locale]").forEach(e=>{const t=e;t.innerText=chrome.i18n.getMessage(`${t.attributes.getNamedItem("data-locale").value}`)})})();

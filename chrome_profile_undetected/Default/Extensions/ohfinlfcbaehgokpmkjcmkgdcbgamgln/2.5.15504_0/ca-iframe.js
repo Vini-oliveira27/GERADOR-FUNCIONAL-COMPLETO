@@ -1,0 +1,1 @@
+(()=>{"use strict";(()=>{const e=setInterval(()=>{const t=document.getElementById("sws_auth_button");t&&(clearInterval(e),t.addEventListener("click",()=>{parent?.postMessage({type:"IframeReAuthenticationClicked",payload:void 0},"*")},!1))},1e3)})()})();
